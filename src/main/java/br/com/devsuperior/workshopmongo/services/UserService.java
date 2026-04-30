@@ -49,6 +49,11 @@ public class UserService {
 
     }
 
+    public void delete(String id) {
+        getEntityById(id);
+        userRepository.deleteById(id);
+    }
+
     private void copyDtoToEntity(UserDTO userDTO, User user) {
         user.setName(userDTO.getName());
         user.setEmail(userDTO.getEmail());

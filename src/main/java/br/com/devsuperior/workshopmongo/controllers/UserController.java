@@ -42,4 +42,10 @@ public class UserController {
         userDTO = userService.update(id,userDTO);
         return ResponseEntity.ok().body(userDTO);
     }
+
+    @DeleteMapping(value = "/{id}")
+    public ResponseEntity<UserDTO> delete(@PathVariable String id) {
+        userService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 }
