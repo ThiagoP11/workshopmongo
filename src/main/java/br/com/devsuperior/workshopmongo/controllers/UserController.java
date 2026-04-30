@@ -1,5 +1,6 @@
 package br.com.devsuperior.workshopmongo.controllers;
 
+import br.com.devsuperior.workshopmongo.models.dto.PostDTO;
 import br.com.devsuperior.workshopmongo.models.dto.UserDTO;
 import br.com.devsuperior.workshopmongo.models.entities.User;
 import br.com.devsuperior.workshopmongo.services.UserService;
@@ -47,5 +48,11 @@ public class UserController {
     public ResponseEntity<UserDTO> delete(@PathVariable String id) {
         userService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping(value = "/{id}/posts")
+    public ResponseEntity<List<PostDTO>> getUserPosts(@PathVariable String id) {
+        List<PostDTO> list = userService.getUserPosts(id);
+        return ResponseEntity.ok().body(list);
     }
 }

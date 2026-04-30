@@ -1,6 +1,8 @@
 package br.com.devsuperior.workshopmongo.services;
 
+import br.com.devsuperior.workshopmongo.models.dto.PostDTO;
 import br.com.devsuperior.workshopmongo.models.dto.UserDTO;
+import br.com.devsuperior.workshopmongo.models.entities.Post;
 import br.com.devsuperior.workshopmongo.models.entities.User;
 import br.com.devsuperior.workshopmongo.repositories.UserRepository;
 import br.com.devsuperior.workshopmongo.services.exceptions.ResourceNotFoundException;
@@ -52,6 +54,11 @@ public class UserService {
     public void delete(String id) {
         getEntityById(id);
         userRepository.deleteById(id);
+    }
+
+    public List<PostDTO> getUserPosts(String id) {
+        User user = getEntityById(id);
+        return user.getPosts().stream().map(PostDTO::new).collect(Collectors.toList());
     }
 
     private void copyDtoToEntity(UserDTO userDTO, User user) {
