@@ -29,4 +29,18 @@ public class UserService {
         return new UserDTO(entity);
     }
 
+    public UserDTO insert(UserDTO userDTO) {
+        User user = new User();
+        copyDtoToEntity(userDTO, user);
+        User entity = userRepository.insert(user);
+
+        return new UserDTO(entity);
+    }
+
+    private void copyDtoToEntity(UserDTO userDTO, User user) {
+        user.setName(userDTO.getName());
+        user.setEmail(userDTO.getEmail());
+    }
+
+
 }
