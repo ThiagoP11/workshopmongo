@@ -24,4 +24,10 @@ public class PostController {
         return ResponseEntity.ok().body(postDTO);
     }
 
+    @GetMapping(value = "/titlesearch")
+    public ResponseEntity<List<PostDTO>> findByTitle(@RequestParam(value = "text", defaultValue = "") String text) {
+        List<PostDTO> postDTOS = postService.findByTitle(text);
+        return ResponseEntity.ok().body(postDTOS);
+    }
+
 }

@@ -30,4 +30,9 @@ public class PostService {
         return result.orElseThrow(() -> new ResourceNotFoundException("Objeto não encontrado"));
     }
 
+    public List<PostDTO> findByTitle(String text) {
+        List<Post> posts = postRepository.findByTitleContainingIgnoreCase(text);
+        return posts.stream().map(PostDTO::new).collect(Collectors.toList());
+    }
+
 }
