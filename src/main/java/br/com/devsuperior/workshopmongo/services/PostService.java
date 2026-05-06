@@ -9,6 +9,8 @@ import br.com.devsuperior.workshopmongo.services.exceptions.ResourceNotFoundExce
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -33,6 +35,22 @@ public class PostService {
     public List<PostDTO> findByTitle(String text) {
         List<Post> posts = postRepository.searchTitle(text);
         return posts.stream().map(PostDTO::new).collect(Collectors.toList());
+    }
+
+    public List<PostDTO> fullSearch(String text, String start, String end) {
+        Instant startMoment = convertMoment(start, Instant.ofEpochMilli(0L));
+        Instant endMoment = convertMoment(end, Instant.now());
+
+        List<Post> posts = postRepository.fullSearch(text, startMoment, endMoment);
+        return posts.stream().map(PostDTO::new).collect(Collectors.toList());
+    }
+
+    public Instant convertMoment(String originalString, Instant alternative) {
+        try {
+            return Instant.parse(originalString);
+        }catch (DateTimeParseException e) {
+            return alternative;
+        }
     }
 
 }
