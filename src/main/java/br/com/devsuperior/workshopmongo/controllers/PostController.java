@@ -1,14 +1,12 @@
 package br.com.devsuperior.workshopmongo.controllers;
 
 import br.com.devsuperior.workshopmongo.models.dto.PostDTO;
-import br.com.devsuperior.workshopmongo.models.dto.UserDTO;
 import br.com.devsuperior.workshopmongo.services.PostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.net.URI;
+
 import java.util.List;
 
 @RestController
